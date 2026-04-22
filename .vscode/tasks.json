@@ -1,0 +1,27 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Assemble Debug",
+			"type": "shell",
+			"command": "./gradlew.bat",
+			"args": [
+				":app:assembleDebug",
+				"--console=plain"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Assemble Debug Check",
+			"type": "shell",
+			"command": "./gradlew.bat",
+			"args": [
+				":app:assembleDebug",
+				"--stacktrace",
+				"--no-daemon",
+				"--console=plain"
+			],
+			"isBackground": false
+		}
+	]
+}

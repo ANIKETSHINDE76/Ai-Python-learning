@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ldul_dark_bg"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:id="@+id/layout_quiz_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🔥 8 in a row"
+            android:textColor="#FFD35A"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❤️ ∞"
+            android:textColor="#FF5F7E"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progress_quiz"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:progress="0"
+        app:indicatorColor="@color/ldul_green"
+        app:layout_constraintTop_toBottomOf="@id/layout_quiz_status"
+        app:trackColor="#2D3C4D" />
+
+    <TextView
+        android:id="@+id/text_quiz_counter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Question 1 / 10"
+        android:textColor="#8FA6BE"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progress_quiz" />
+
+    <TextView
+        android:id="@+id/text_question"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Question text goes here?"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/text_quiz_counter" />
+
+    <LinearLayout
+        android:id="@+id/layout_compiler_question"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/text_question">
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/quiz_compiler_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_compiler_code"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:gravity="top|start"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:textColor="@color/white"
+                tools:text="print(2 + 3)" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/text_compiler_output"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#14263A"
+            android:padding="10dp"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="Output: 5" />
+    </LinearLayout>
+
+    <RadioGroup
+        android:id="@+id/radio_group_options"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/layout_compiler_question">
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/option_1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="4dp"
+            android:padding="16dp"
+            android:background="@drawable/radio_selector"
+            android:button="@null"
+            android:textColor="@color/white"
+            android:text="Option 1" />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/option_2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="4dp"
+            android:padding="16dp"
+            android:background="@drawable/radio_selector"
+            android:button="@null"
+            android:textColor="@color/white"
+            android:text="Option 2" />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/option_3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="4dp"
+            android:padding="16dp"
+            android:background="@drawable/radio_selector"
+            android:button="@null"
+            android:textColor="@color/white"
+            android:text="Option 3" />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/option_4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="4dp"
+            android:padding="16dp"
+            android:background="@drawable/radio_selector"
+            android:button="@null"
+            android:textColor="@color/white"
+            android:text="Option 4" />
+    </RadioGroup>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/answers_bottom_barrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="layout_compiler_question,radio_group_options" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_ai_explanation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#122236"
+        app:cardCornerRadius="12dp"
+        app:layout_constraintTop_toBottomOf="@id/answers_bottom_barrier">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI Explanation"
+                android:textColor="#7AD1FF"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_ai_explanation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                tools:text="Great attempt. The correct answer is ..." />
+
+            <ProgressBar
+                android:id="@+id/progress_ai_explanation"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_ai_explain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/quiz_ai_explain"
+        android:textColor="@color/white"
+        app:backgroundTint="#1F4A73"
+        app:cornerRadius="12dp"
+        app:icon="@android:drawable/ic_menu_info_details"
+        app:iconTint="@color/white"
+        app:layout_constraintTop_toBottomOf="@id/card_ai_explanation" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_check"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:padding="16dp"
+        android:text="@string/quiz_check_answer"
+        app:backgroundTint="@color/ldul_green"
+        android:textColor="@color/ldul_dark_bg"
+        app:cornerRadius="12dp"
+        app:layout_constraintTop_toBottomOf="@id/button_ai_explain"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

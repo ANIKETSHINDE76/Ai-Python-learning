@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.LDUL" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ldul_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ldul_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorTertiary">@color/ldul_dark_bg</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorSurface">#FF0F1823</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/ldul_dark_bg</item>
+    </style>
+
+    <style name="Theme.LDUL" parent="Base.Theme.LDUL" />
+</resources>

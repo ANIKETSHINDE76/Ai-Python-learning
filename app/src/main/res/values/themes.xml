@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.LDUL" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ldul_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ldul_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorTertiary">@color/ldul_dark_bg</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorSurface">@color/ldul_surface</item>
+        <item name="colorOnSurface">@color/ldul_text_primary</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Theme.LDUL" parent="Base.Theme.LDUL" />
+
+    <style name="CircleImage">
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.ldul.ui.home.HomeFragment"
+        android:label="Learn"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_lesson"
+            app:destination="@id/lessonFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_compiler"
+        android:name="com.example.ldul.ui.compiler.CompilerFragment"
+        android:label="Compiler"
+        tools:layout="@layout/fragment_compiler" />
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.ldul.ui.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/lessonFragment"
+        android:name="com.example.ldul.ui.lesson.LessonFragment"
+        android:label="Lesson"
+        tools:layout="@layout/fragment_lesson">
+        <argument
+            android:name="levelId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_lesson_to_quiz"
+            app:destination="@id/quizFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.ldul.ui.quiz.QuizFragment"
+        android:label="Quiz"
+        tools:layout="@layout/fragment_quiz">
+        <argument
+            android:name="levelId"
+            app:argType="integer" />
+    </fragment>
+</navigation>
